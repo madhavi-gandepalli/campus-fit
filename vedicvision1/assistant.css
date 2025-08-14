@@ -1,0 +1,91 @@
+/* CampusFit AI Assistant (offline) */
+/* Palette */
+:root{
+  --bg1:#1e90ff;
+  --bg2:#e9f0e9;
+  --glass:rgba(255,255,255,.14);
+  --glass-2:rgba(255,255,255,.22);
+  --text:#ffffff;
+  --muted:#e9fff0;
+  --accent:#ffffcc;
+  --ink:#0f172a;
+}
+
+*{box-sizing:border-box;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.cfai-launch{
+  position:fixed; right:20px; bottom:20px; z-index:9999;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#fff; border:none; border-radius:999px; padding:12px 18px;
+  box-shadow:0 12px 32px rgba(0,0,0,.25); cursor:pointer; font-weight:700;
+}
+.cfai-wrap{
+  position:fixed; right:20px; bottom:85px; width:380px; max-width:92vw; height:620px; max-height:84vh;
+  display:none; flex-direction:column; border-radius:16px; overflow:hidden;
+  box-shadow:0 18px 42px rgba(0,0,0,.35); z-index:9998;
+}
+.cfai{
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:var(--text); height:100%; display:flex; flex-direction:column;
+  backdrop-filter: blur(10px);
+}
+.cfai-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px; background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  border-bottom:1px solid var(--glass-2);
+}
+.cfai-head h3{margin:0; font-size:18px}
+.cfai-head .status{font-size:12px; opacity:.9}
+
+.cfai-log{flex:1; overflow:auto; padding:14px; display:flex; flex-direction:column; gap:10px}
+.cfai-msg{display:flex; gap:10px; align-items:flex-start}
+.cfai-msg.user{justify-content:flex-end}
+.cfai-msg .bubble{
+  padding:10px 12px; border-radius:12px; max-width:80%;
+  box-shadow:0 8px 20px rgba(0,0,0,.16); white-space:pre-wrap; line-height:1.4;
+}
+.cfai-msg.bot .bubble{
+  background:var(--glass); border:1px solid var(--glass-2); color:var(--text);
+}
+.cfai-msg.user .bubble{
+  background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.25); color:#fff;
+}
+
+.quick-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+.quick{
+  background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.25); padding:6px 10px;
+  border-radius:999px; cursor:pointer; font-size:12px; color:#fff;
+}
+
+.card{
+  margin-top:8px; padding:12px; border-radius:12px; background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.24); color:#fff;
+}
+.card h4{margin:0 0 6px; color:var(--accent)}
+.card section{margin-top:6px}
+.card strong{color:#fff}
+hr.sep{border:none; border-top:1px solid rgba(255,255,255,.25); margin:10px 0}
+
+.actions{display:flex; gap:8px; margin-top:8px; flex-wrap:wrap}
+.actions .btn{
+  padding:8px 10px; border:none; border-radius:8px; background:rgba(255,255,255,.28);
+  color:#fff; cursor:pointer; font-weight:600;
+}
+
+.cfai-input{display:flex; gap:8px; padding:10px; background:rgba(0,0,0,.28); border-top:1px solid var(--glass-2)}
+.cfai-input input{
+  flex:1; padding:10px 12px; border-radius:10px; border:1px solid var(--glass-2);
+  background:rgba(255,255,255,.12); color:#fff;
+}
+.cfai-input button{
+  padding:10px 14px; border:none; border-radius:10px; background:var(--glass-2); color:#fff; font-weight:700; cursor:pointer;
+}
+
+.toast{
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+  background:#111a; color:#fff; padding:8px 12px; border-radius:8px; display:none; z-index:9999;
+}
+
+/* Optional: fit light pages too */
+@media (prefers-color-scheme: light){
+  .cfai-msg.user .bubble{color:#fff}
+}

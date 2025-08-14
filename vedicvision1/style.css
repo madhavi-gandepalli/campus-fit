@@ -1,0 +1,215 @@
+/* -------------------- General Reset -------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    background: linear-gradient(to bottom right, #1e90ff, #ebf2eb);
+    color:black ;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+
+}
+
+/* -------------------- Header -------------------- */
+header {
+    background: linear-gradient(90deg, #4e54c8, #8f94fb);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+}
+
+nav a {
+    color: white;
+    margin-left: 1rem;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+nav a:hover, nav a.active {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* -------------------- Intro Section -------------------- */
+.intro {
+    text-align: center;
+    padding: 2rem 1rem;
+    background-color: #f0f3ff;
+}
+
+.intro h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* -------------------- Plans Section -------------------- */
+.plans {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    background-color: whitesmoke;
+}
+
+/* Card */
+.plan-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    width: 300px;
+    text-align: left;
+    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.plan-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.2);
+}
+
+.plan-card h3 {
+    margin-bottom: 0.5rem;
+    color: #ffffcc;
+}
+
+.plan-card p {
+    color: #f0fff0;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* -------------------- Content Blocks -------------------- */
+.content-block {
+    background: rgba(255,255,255,0.12);
+    border-left: 6px solid rgba(255,255,255,0.35);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem auto;
+    max-width: 900px;
+}
+
+.content-block h3 {
+    color: #ffffcc;
+    margin-bottom: 0.5rem;
+}
+
+.content-block ul,
+.content-block ol {
+    padding-left: 1.25rem;
+}
+
+.content-block li {
+    margin: 0.4rem 0;
+}
+
+/* -------------------- Buttons -------------------- */
+.btn {
+    display: inline-block;
+    margin: 0 auto 2rem;
+    padding: 0.65rem 1.1rem;
+    background: rgba(255,255,255,0.28);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s, background 0.2s;
+}
+.btn:hover {
+    background: rgba(255,255,255,0.4);
+    transform: translateY(-2px);
+}
+
+/* -------------------- Footer -------------------- */
+footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 1rem;
+    background: linear-gradient(90deg, #4e54c8, #8f94fb);
+    font-size: 0.9rem;
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 640px) {
+    .plans { padding: 1rem; gap: 1rem; }
+    .plan-card { width: 100%; }
+    header { flex-direction: column; gap: 0.5rem; }
+}
+
+/* -------------------- Floating AI Assistant -------------------- */
+#assistant-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 320px;
+    background: rgba(0, 0, 0, 0.85);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 1000;
+    font-size: 14px;
+}
+
+#assistant-header {
+    background: #32cd32;
+    padding: 10px;
+    color: #fff;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#assistant-messages {
+    padding: 10px;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 250px;
+    color: #fff;
+}
+
+#assistant-input {
+    display: flex;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+#assistant-input input {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+#assistant-input button {
+    padding: 8px 12px;
+    border: none;
+    background: #1e90ff;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#assistant-input button:hover {
+    background: #0b6bd6;
+}
